@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vishal | BCA Graduate, Python, Java &amp; AWS</title>
+  <meta name="description" content="Portfolio of Vishal, a BCA graduate from Bengaluru working with Python, Java, C, C++, AWS and Linux.">
+  <meta name="theme-color" content="#070b14">
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0ODAgNjAwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMxNDIzM2YiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMGExMjIyIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNDgwIiBoZWlnaHQ9IjYwMCIgZmlsbD0idXJsKCNnKSIvPgogIDxjaXJjbGUgY3g9IjI0MCIgY3k9IjIzMCIgcj0iODIiIGZpbGw9IiMzYjgyZjYiIG9wYWNpdHk9Ii45Ii8+CiAgPHBhdGggZD0iTTcwIDYwMGMwLTk1IDc2LTE2NSAxNzAtMTY1czE3MCA3MCAxNzAgMTY1eiIgZmlsbD0iIzNiODJmNiIgb3BhY2l0eT0iLjkiLz4KICA8dGV4dCB4PSIyNDAiIHk9IjU2MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIwIiBmaWxsPSIjOGQ5ZGJjIj5BZGQgaW1hZ2VzL3Byb2ZpbGUuanBnPC90ZXh0Pgo8L3N2Zz4K" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+/* ===== Tokens ===== */
+:root {
+  --bg: #070b14;
+  --surface: #0d1524;
+  --surface-2: #121c30;
+  --line: #1d2b47;
+  --text: #e6ecf8;
+  --muted: #8d9dbc;
+  --blue: #3b82f6;
+  --blue-bright: #60a5fa;
+  --blue-deep: #1d4ed8;
+  --radius: 14px;
+  --font-display: "Sora", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --header-h: 68px;
+}
+
+/* ===== Base ===== */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--header-h); }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+img { max-width: 100%; display: block; }
+a { color: var(--blue-bright); text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; margin: 0; letter-spacing: -0.01em; }
+h2 { font-size: clamp(1.9rem, 4vw, 2.6rem); margin-bottom: 1.5rem; }
+h3 { font-size: 1.15rem; }
+p { margin: 0 0 1rem; }
+ul { list-style: none; margin: 0; padding: 0; }
+:focus-visible { outline: 2px solid var(--blue-bright); outline-offset: 3px; border-radius: 6px; }
+.container { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
+.narrow { width: min(760px, 100% - 2.5rem); }
+.muted { color: var(--muted); }
+.lead { color: var(--muted); max-width: 60ch; margin-bottom: 2.25rem; }
+
+/* ===== Header / nav ===== */
+.site-header {
+  position: fixed; inset: 0 0 auto 0; z-index: 50;
+  height: var(--header-h);
+  transition: background .25s, border-color .25s;
+  border-bottom: 1px solid transparent;
+}
+.site-header.scrolled {
+  background: rgba(7, 11, 20, .82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-color: var(--line);
+}
+.nav { height: var(--header-h); display: flex; align-items: center; justify-content: space-between; }
+.brand { font-family: var(--font-display); font-weight: 700; font-size: 1.35rem; color: var(--text); }
+.brand span { color: var(--blue); }
+.brand:hover { text-decoration: none; }
+.nav-menu { display: flex; align-items: center; gap: 1.6rem; }
+.nav-menu a { color: var(--muted); font-size: .95rem; font-weight: 500; transition: color .2s; }
+.nav-menu a:hover, .nav-menu a.active { color: var(--text); text-decoration: none; }
+.nav-menu a.active { box-shadow: 0 2px 0 var(--blue); padding-bottom: 4px; }
+.nav-menu .nav-cta {
+  color: #fff; background: var(--blue-deep); padding: .45rem 1.1rem; border-radius: 999px;
+}
+.nav-menu .nav-cta:hover, .nav-menu .nav-cta.active { background: var(--blue); color: #fff; box-shadow: none; padding-bottom: .45rem; }
+
+.nav-toggle { display: none; background: none; border: 0; width: 44px; height: 44px; cursor: pointer; padding: 0; }
+.nav-toggle span { display: block; width: 22px; height: 2px; background: var(--text); margin: 5px auto; transition: transform .25s, opacity .2s; }
+.nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ===== Buttons ===== */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: .8rem 1.5rem; border-radius: 10px; font: 600 .98rem var(--font-body);
+  border: 1px solid transparent; cursor: pointer; transition: background .2s, border-color .2s, transform .2s;
+}
+.btn:hover { text-decoration: none; transform: translateY(-2px); }
+.btn-primary { background: var(--blue); color: #fff; }
+.btn-primary:hover { background: var(--blue-bright); color: #06101f; }
+.btn-ghost { border-color: var(--line); color: var(--text); background: transparent; }
+.btn-ghost:hover { border-color: var(--blue); background: rgba(59, 130, 246, .08); }
+
+/* ===== Hero ===== */
+.hero {
+  min-height: 100svh; display: flex; align-items: center;
+  padding: calc(var(--header-h) + 2rem) 0 4rem;
+  background:
+    radial-gradient(640px 420px at 82% 28%, rgba(59, 130, 246, .20), transparent 70%),
+    radial-gradient(520px 360px at 8% 90%, rgba(29, 78, 216, .16), transparent 70%);
+}
+.hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 3.5rem; align-items: center; }
+.hero-hello { color: var(--blue-bright); font-weight: 600; margin-bottom: .25rem; }
+.hero h1 { font-size: clamp(3.4rem, 9vw, 6.4rem); font-weight: 700; letter-spacing: -0.035em; }
+.hero-role { font-family: var(--font-display); font-size: clamp(1.15rem, 2.4vw, 1.6rem); margin: .9rem 0 1.1rem; color: var(--text); }
+.role-word { color: var(--blue-bright); display: inline-block; transition: opacity .35s, transform .35s; }
+.role-word.out { opacity: 0; transform: translateY(6px); }
+.hero-text { color: var(--muted); max-width: 52ch; margin-bottom: 1.75rem; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: .8rem; }
+.hero-meta { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: 2rem; color: var(--muted); font-size: .92rem; }
+.hero-meta li { display: flex; align-items: center; gap: .5rem; }
+.hero-meta li::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 4px rgba(59, 130, 246, .2); }
+
+.hero-photo { display: flex; justify-content: center; }
+.photo-frame {
+  position: relative; width: min(380px, 100%); aspect-ratio: 4 / 5;
+  border-radius: 28px; background: var(--surface);
+  border: 1px solid var(--line);
+}
+.photo-frame::before {
+  content: ""; position: absolute; inset: 0; transform: translate(16px, 16px);
+  border: 2px solid var(--blue); border-radius: 28px; z-index: -1; opacity: .7;
+}
+.photo-frame img { width: 100%; height: 100%; object-fit: cover; border-radius: 27px; }
+.photo-tools { position: absolute; right: 12px; bottom: 12px; display: flex; gap: .5rem; }
+.icon-btn {
+  width: 40px; height: 40px; display: grid; place-items: center; cursor: pointer;
+  background: rgba(7, 11, 20, .78); color: var(--text);
+  border: 1px solid var(--line); border-radius: 50%;
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  transition: border-color .2s, color .2s;
+}
+.icon-btn:hover { border-color: var(--blue); color: var(--blue-bright); }
+
+/* ===== Sections ===== */
+.section { padding: clamp(4.5rem, 9vw, 7rem) 0; }
+.section.alt { background: var(--surface); border-block: 1px solid var(--line); }
+.about-body p { color: #c3cee4; font-size: 1.1rem; }
+
+/* Education */
+.edu { display: flex; gap: 1.25rem; padding: 1.75rem; background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius); }
+.edu-mark { flex: none; width: 56px; height: 56px; display: grid; place-items: center; color: var(--blue-bright); background: rgba(59, 130, 246, .12); border-radius: 12px; }
+.edu h3 { margin-bottom: .2rem; }
+.edu p:last-child { margin: .6rem 0 0; color: #c3cee4; }
+
+/* Skills */
+.skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+.skill-group { padding: 1.6rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.skill-group h3 { margin-bottom: 1rem; }
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+.chips li {
+  padding: .35rem .85rem; font-size: .92rem; font-weight: 500;
+  color: var(--blue-bright); background: rgba(59, 130, 246, .1);
+  border: 1px solid rgba(59, 130, 246, .28); border-radius: 999px;
+}
+.chips.small li { font-size: .8rem; padding: .2rem .65rem; }
+
+/* Projects */
+.projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+.project {
+  padding: 1.75rem; background: var(--surface-2); border: 1px solid var(--line);
+  border-radius: var(--radius); transition: border-color .25s, transform .25s;
+}
+.project:hover { border-color: var(--blue); transform: translateY(-4px); }
+.project.featured { grid-column: 1 / -1; border-color: rgba(59, 130, 246, .45); background: linear-gradient(135deg, #14233f, var(--surface-2) 60%); }
+.project.featured h3 { font-size: clamp(1.3rem, 2.6vw, 1.7rem); }
+.project-head { display: flex; flex-direction: column; gap: .8rem; margin-bottom: 1rem; }
+.project p { color: #c3cee4; margin: 0; max-width: 70ch; }
+.card-link { display: inline-block; margin-top: 1rem; font-weight: 600; }
+
+/* AWS */
+.arch {
+  display: flex; align-items: center; justify-content: center; gap: 1rem;
+  padding: 2rem 1.25rem; margin-bottom: 2rem;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+}
+.arch-vpc {
+  position: relative; padding: 2.2rem 1.25rem 2.1rem;
+  border: 1.5px dashed var(--blue); border-radius: 18px; background: rgba(59, 130, 246, .05);
+}
+.arch-vpc-label { position: absolute; top: .55rem; left: 1rem; font-size: .8rem; font-weight: 600; color: var(--blue-bright); }
+.arch-iam { position: absolute; bottom: .5rem; right: 1rem; font-size: .78rem; color: var(--muted); }
+.arch-row { display: flex; align-items: center; gap: .9rem; }
+.arch-stack { display: flex; flex-direction: column; gap: .6rem; }
+.arch-node {
+  display: flex; flex-direction: column; align-items: center; text-align: center; min-width: 118px;
+  padding: .8rem 1rem; background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px;
+}
+.arch-node strong { font-family: var(--font-display); font-size: 1.05rem; }
+.arch-node span { font-size: .78rem; color: var(--muted); line-height: 1.35; }
+.arch-node.group { border-color: var(--blue); box-shadow: 0 0 0 4px rgba(59, 130, 246, .12); }
+.arch-node.small { padding: .5rem .9rem; }
+.arch-arrow { width: 28px; height: 2px; background: var(--blue); position: relative; flex: none; }
+.arch-arrow::after {
+  content: ""; position: absolute; right: -1px; top: -4px;
+  border-left: 7px solid var(--blue); border-top: 5px solid transparent; border-bottom: 5px solid transparent;
+}
+.aws-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 1rem; }
+.aws-card { padding: 1.25rem 1.3rem; border: 1px solid var(--line); border-left: 3px solid var(--blue); border-radius: 10px; background: var(--surface); }
+.aws-card h3 { margin-bottom: .35rem; }
+.aws-card p { margin: 0; color: var(--muted); font-size: .95rem; line-height: 1.55; }
+
+/* Resume */
+.resume-box { display: grid; grid-template-columns: 1.2fr .8fr; gap: 3rem; align-items: center; }
+.resume-box .lead { margin-bottom: 1.75rem; }
+.resume-doc {
+  justify-self: center; width: min(220px, 100%); aspect-ratio: 3 / 4; padding: 1.4rem 1.2rem;
+  background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px;
+  display: flex; flex-direction: column; gap: .55rem; transform: rotate(3deg);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, .45);
+}
+.resume-doc i { display: block; height: 7px; border-radius: 4px; background: #24365a; }
+.resume-doc i:first-child { height: 12px; background: var(--blue); }
+.resume-doc b { display: block; height: 10px; }
+
+/* Contact */
+.contact-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 2rem; align-items: start; }
+.contact-list { display: flex; flex-direction: column; gap: 1rem; }
+.contact-item {
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  padding: 1.15rem 1.3rem; background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+}
+.contact-item > div { display: flex; flex-direction: column; min-width: 0; }
+.contact-item .muted { font-size: .85rem; }
+.contact-item a, .contact-item span:not(.muted) { font-weight: 600; color: var(--text); overflow-wrap: anywhere; }
+.contact-item a:hover { color: var(--blue-bright); }
+.copy {
+  flex: none; padding: .35rem .9rem; font: 600 .85rem var(--font-body); cursor: pointer;
+  color: var(--blue-bright); background: transparent; border: 1px solid var(--line); border-radius: 999px;
+  transition: border-color .2s, background .2s;
+}
+.copy:hover { border-color: var(--blue); background: rgba(59, 130, 246, .1); }
+.contact-form { display: flex; flex-direction: column; gap: 1rem; padding: 1.75rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.contact-form label { display: flex; flex-direction: column; gap: .4rem; font-size: .92rem; font-weight: 500; color: #c3cee4; }
+.contact-form input, .contact-form textarea {
+  width: 100%; padding: .8rem 1rem; font: 400 1rem var(--font-body); color: var(--text);
+  background: var(--bg); border: 1px solid var(--line); border-radius: 10px; resize: vertical;
+  transition: border-color .2s, box-shadow .2s;
+}
+.contact-form input:focus, .contact-form textarea:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(59, 130, 246, .22); }
+.contact-form .invalid { border-color: #f87171; }
+.contact-form .btn { align-self: flex-start; }
+.form-note { margin: 0; font-size: .88rem; color: var(--muted); }
+.form-note.error { color: #fca5a5; }
+
+/* Footer */
+.site-footer { border-top: 1px solid var(--line); padding: 1.75rem 0; color: var(--muted); font-size: .92rem; }
+.footer-row { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.footer-row p { margin: 0; }
+
+/* ===== Motion ===== */
+.js .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+.js .reveal.in { opacity: 1; transform: none; }
+.hero-copy > * { animation: rise .7s ease both; }
+.hero-copy > *:nth-child(2) { animation-delay: .08s; }
+.hero-copy > *:nth-child(3) { animation-delay: .16s; }
+.hero-copy > *:nth-child(4) { animation-delay: .24s; }
+.hero-copy > *:nth-child(5) { animation-delay: .32s; }
+.hero-copy > *:nth-child(6) { animation-delay: .4s; }
+.hero-photo { animation: rise .9s .2s ease both; }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js .reveal { opacity: 1; transform: none; }
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 980px) {
+  .skills-grid { grid-template-columns: 1fr; }
+  .arch { flex-direction: column; }
+  .arch > .arch-arrow { transform: rotate(90deg); margin: .6rem 0; }
+}
+
+@media (max-width: 820px) {
+  .nav-toggle { display: block; }
+  .nav-menu {
+    position: fixed; inset: var(--header-h) 0 auto 0; flex-direction: column; align-items: stretch; gap: 0;
+    padding: .75rem 1.25rem 1.25rem; background: rgba(7, 11, 20, .97);
+    border-bottom: 1px solid var(--line);
+    transform: translateY(-12px); opacity: 0; visibility: hidden;
+    transition: opacity .25s, transform .25s, visibility .25s;
+  }
+  .nav-menu.open { opacity: 1; transform: none; visibility: visible; }
+  .nav-menu a { display: block; padding: .85rem .25rem; font-size: 1.05rem; }
+  .nav-menu a.active { box-shadow: none; color: var(--blue-bright); padding-bottom: .85rem; }
+  .nav-menu .nav-cta { margin-top: .5rem; text-align: center; padding: .8rem; }
+  .nav-menu .nav-cta.active { color: #fff; padding-bottom: .8rem; }
+
+  .hero { min-height: auto; padding-top: calc(var(--header-h) + 2rem); }
+  .hero-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .hero-photo { order: -1; }
+  .photo-frame { width: min(300px, 78%); }
+  .photo-frame::before { transform: translate(12px, 12px); }
+  .projects { grid-template-columns: 1fr; }
+  .resume-box { grid-template-columns: 1fr; gap: 2rem; }
+  .resume-doc { display: none; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .arch-row { flex-direction: column; }
+  .arch-row .arch-arrow { transform: rotate(90deg); margin: .5rem 0; }
+  .arch-stack { flex-direction: row; }
+}
+
+@media (max-width: 480px) {
+  body { font-size: 1rem; }
+  .edu { flex-direction: column; }
+  .hero-actions .btn { flex: 1 1 100%; }
+  .contact-form .btn { align-self: stretch; }
+  .arch-stack { flex-direction: column; }
+}
+
+</style>
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+  <header class="site-header" id="top">
+    <nav class="nav container" aria-label="Main">
+      <a class="brand" href="#home" aria-label="Vishal, home">Vishal<span>.</span></a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#aws">AWS</a></li>
+        <li><a href="#resume">Resume</a></li>
+        <li><a class="nav-cta" href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HOME -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="hero-hello">Hello, I'm</p>
+          <h1>Vishal</h1>
+          <p class="hero-role">BCA graduate working with <span id="roleWord" class="role-word">Python and Java</span></p>
+          <p class="hero-text">I build practical software and I'm growing into cloud and DevOps, with hands-on interest in AWS and Linux. Based in Bengaluru, India.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">View projects</a>
+            <a class="btn btn-ghost" href="data:application/pdf;base64,JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUgo+PgplbmRvYmoKMiAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjEgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iagozIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhLUJvbGQgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YyIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNCAwIG9iago8PAovQ29udGVudHMgOCAwIFIgL01lZGlhQm94IFsgMCAwIDU5NS4yNzU2IDg0MS44ODk4IF0gL1BhcmVudCA3IDAgUiAvUmVzb3VyY2VzIDw8Ci9Gb250IDEgMCBSIC9Qcm9jU2V0IFsgL1BERiAvVGV4dCAvSW1hZ2VCIC9JbWFnZUMgL0ltYWdlSSBdCj4+IC9Sb3RhdGUgMCAvVHJhbnMgPDwKCj4+IAogIC9UeXBlIC9QYWdlCj4+CmVuZG9iago1IDAgb2JqCjw8Ci9QYWdlTW9kZSAvVXNlTm9uZSAvUGFnZXMgNyAwIFIgL1R5cGUgL0NhdGFsb2cKPj4KZW5kb2JqCjYgMCBvYmoKPDwKL0F1dGhvciAoVmlzaGFsKSAvQ3JlYXRpb25EYXRlIChEOjIwMjYxMjIwMDc1MDQ3KzAwJzAwJykgL0NyZWF0b3IgKFwodW5zcGVjaWZpZWRcKSkgL0tleXdvcmRzICgpIC9Nb2REYXRlIChEOjIwMjYxMjIwMDc1MDQ3KzAwJzAwJykgL1Byb2R1Y2VyIChSZXBvcnRMYWIgUERGIExpYnJhcnkgLSBcKG9wZW5zb3VyY2VcKSkgCiAgL1N1YmplY3QgKFwodW5zcGVjaWZpZWRcKSkgL1RpdGxlIChWaXNoYWwgLSBSZXN1bWUpIC9UcmFwcGVkIC9GYWxzZQo+PgplbmRvYmoKNyAwIG9iago8PAovQ291bnQgMSAvS2lkcyBbIDQgMCBSIF0gL1R5cGUgL1BhZ2VzCj4+CmVuZG9iago4IDAgb2JqCjw8Ci9GaWx0ZXIgWyAvQVNDSUk4NURlY29kZSAvRmxhdGVEZWNvZGUgXSAvTGVuZ3RoIDE1NDkKPj4Kc3RyZWFtCkdhdTBDOTJqazEmQUk9L29QTU0qZU9vQ1o6RSdALzB1X1dyUypcQFFNZGUybl83JFlUU0lBTmlqMHJTJzBTRF1BT0FsaV9RSVcxQl0+JXJDbl1mZVZVXTxAbV9rM2g4KGwuVnFRcSc3VVQ+U2RccEtydWBHUFdKVmdeUTVyIUA+SkdIaFxUOy04YE0+I19eMj1AaEI6N0YxX1E7bGYiOHU6KC8xR1RFbCNpMEhzYjoiU0JIQWVRaC8/MFlXLy9tbWMubUhwOHErbz1IYXFGJG8/dEVOKCRLKihdLkVlO2xQIV0jOydVZDRmMThkNThWJ0hTY19YLVM8YjllLlI1SGBEJktzViQhQC87RS1CKjBgazRMRTFXPz5jV3RYJkdJZnJOSlZQOS0rKnRuQGFCRWQsNF8oTj5pRzNBQ20wZUVrOj1odUQ7MFEwZzcsSS5JSls3LFYiQDAidHMtTlpiPUxMdCllKnVnLytnUlVgV24+c0YobysxSmpXOlhWcVNDP1UjJydRcSNrNlJTbkc8S3VbZTtBXVJWJytjN0JmUylIYmc7cUU2bVxnI3BcYFQ3UGFnb2EkQVdEVE9BISdJLVIhYSZJIUNrLEZoN1ZybEpUVW9tQUQ4cjcsYjBdQGBrRFVoUissIzo3bVtONTlhTUVBa0dKZmkySChOZUU3XGRMcTo7STA5TThmaSUrWD5jdEFZJUxdQ1hJbzBiPCUtNWBnZTxxaiQkIUknMFVWZGtAX28ial4+aGpYZltSKC5UPCVFJSw8JGI2QldlO1ghOW8+aUJbQVtpcixeI2xZQGZiRi1GPWBiYyhEVFc1MSk1S29DUVZbJDpAQDJAPGs2L0lOUy87JVkkWGM2YlMiJ2RCM1wpNDZFUDMuPW1LblBUWi1bWlB0Uk9HS2ZSWGNYM2hOaDtZbGpLSixwRi5BK1hbLlNZU3QobDpkSlRMck5wISFVc1Vib0RSJilTNTdub2VyVUJLcGRSLVwlaTFGM1FKZGNmKl5JL2AsYSgvVzhWPEpLOl9hQHNTVkZzaU9fPDY+J2pNWSo/UU8lVlFoYWBwW1Q5T19hdW10QXJtaEt0aSxTIzk7ITZUQTBgIywuJUhHJjQxbVo3cjcuOTI1PyJcRmhdYVExREYlUGtQNWs2Km9mTldtZWBxdEE4YEk3OjFsQXE8cU9ARFAqRy1OITpHdVBZJTtca3UrLl08LzpTPXFCRjBBSD01T1cya1xyVlssTCMlJj8wKTAsc09Yb21RN2QtLVxCT2poUVgzKi48Q0cqPDpiaSMzOFJFLjJuU0o2TnFuYXMwPUJGJj43V21FN3FuUyNWZG5wJnFwTWRfN2luW1BkNklUIWohWm45aEYnOW1gUXE9Iy1iIVciWWF1WiQoUjloc2txYlU9W2xnbUNianBBMS1FN18iTWIhQ0dhSWlZR2hzMShuQjhrSXRdMVNtOWh1T0RidUc0PkInKCE6LWBuNlU3UjpzMCFwU1ZCTk0tM2sqRGtdYyFmJD07XUIzcmJMWyloZytvOlZaPnNua0RWPltYVTNgdEIxUmw5ZidDJmRYT18ldHFTO0tgJjVcc1tOXCddOSdLOFZJLHBEQyRtQ21KS1YrU0EqI29hUTlcVjNqaTwqYWZZKCNHJE0qNFRPMUFQRWgmMjxDOjMlMHUrQl8+NlRNV0AldS9ZQVhKMCYtOmU6X1s3OTQ5XTZIO0MwNmU+JV8qMSMwV2AwPTRGYytaZCU3KENIRmtMM0lFRiQ6W1lIQSZIQzV1czIqITlxVSh1SiYsMW9NWlxHXFpsaF5jL0IyKEhETzRQWXAwRCUrbFBDSmhLbS1jVDdFNSV1U1dEYkdaPCdEaGpAPmVgMVg3a1FkRE9ObkMqJ1gmbXMnWXReLFpENioiO1YvayVpWi1WSUEqUy0yPihhPzpLRWNHKVI5TnFPVlkvV1JeYj1EaFZdcCxwbVhVcCpPJCldIlFYNi44NS9pLlpwKmszXy1hOkU1Z0RIT2ZQQUlcJUUvTlVKNSFWYVlUVm9VRT82bkNgWGA7SzJhMGlqdEE1PzY5RWxpfj5lbmRzdHJlYW0KZW5kb2JqCnhyZWYKMCA5CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDA2MSAwMDAwMCBuIAowMDAwMDAwMTAyIDAwMDAwIG4gCjAwMDAwMDAyMDkgMDAwMDAgbiAKMDAwMDAwMDMyMSAwMDAwMCBuIAowMDAwMDAwNTI0IDAwMDAwIG4gCjAwMDAwMDA1OTIgMDAwMDAgbiAKMDAwMDAwMDg2NyAwMDAwMCBuIAowMDAwMDAwOTI2IDAwMDAwIG4gCnRyYWlsZXIKPDwKL0lEIApbPDU1YThkYzYzYTFhZWVhOWE0NTNmNGZkODVkNzA4ZGViPjw1NWE4ZGM2M2ExYWVlYTlhNDUzZjRmZDg1ZDcwOGRlYj5dCiUgUmVwb3J0TGFiIGdlbmVyYXRlZCBQREYgZG9jdW1lbnQgLS0gZGlnZXN0IChvcGVuc291cmNlKQoKL0luZm8gNiAwIFIKL1Jvb3QgNSAwIFIKL1NpemUgOQo+PgpzdGFydHhyZWYKMjU2NgolJUVPRgo=" download="Vishal_Resume.pdf">Download resume</a>
+          </div>
+          <ul class="hero-meta">
+            <li>Bengaluru, India</li>
+            <li>Open to jobs and freelance projects</li>
+          </ul>
+        </div>
+
+        <div class="hero-photo">
+          <div class="photo-frame">
+            <img id="profilePhoto" src="images/profile.jpg" alt="Portrait of Vishal" width="480" height="600">
+            <div class="photo-tools">
+              <label class="icon-btn" for="photoInput" title="Change photo" aria-label="Change profile photo">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8a2 2 0 0 1 2-2h1.5l1-1.5h7L17.5 6H18a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><circle cx="12" cy="12.5" r="3.5"/></svg>
+              </label>
+              <button class="icon-btn" id="photoReset" type="button" title="Reset photo" aria-label="Reset profile photo">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+              </button>
+              <input id="photoInput" type="file" accept="image/*" hidden>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section" id="about">
+      <div class="container narrow">
+        <h2 class="reveal">About me</h2>
+        <div class="about-body reveal">
+          <p>I'm Vishal, a BCA graduate from Bangalore City University, living in Bengaluru. I write code in Python, Java, C and C++, and I enjoy turning an idea into a working application.</p>
+          <p>Alongside programming, I'm building skills in cloud infrastructure. I work with AWS services such as EC2, S3, VPC, IAM, EFS, Application Load Balancer and Auto Scaling, and I'm comfortable on the Linux command line.</p>
+          <p>My projects range from an AI-based medical image application built with Django to a library system and a food ordering website. I'm looking for roles and freelance work where I can keep learning and ship useful software.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section class="section alt" id="education">
+      <div class="container narrow">
+        <h2 class="reveal">Education</h2>
+        <article class="edu reveal">
+          <div class="edu-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.2 2.7 3 6 3s6-1.8 6-3v-4.5"/><path d="M22 9v6"/></svg>
+          </div>
+          <div>
+            <h3>Bachelor of Computer Applications (BCA)</h3>
+            <p class="muted">Bangalore City University, Bengaluru</p>
+            <p>Graduate. Coursework covered programming in C, C++, Java and Python along with core computer science foundations.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="section" id="skills">
+      <div class="container">
+        <h2 class="reveal">Technical skills</h2>
+        <div class="skills-grid">
+          <div class="skill-group reveal">
+            <h3>Programming</h3>
+            <ul class="chips">
+              <li>Python</li><li>Java</li><li>C</li><li>C++</li>
+            </ul>
+          </div>
+          <div class="skill-group reveal">
+            <h3>Cloud (AWS)</h3>
+            <ul class="chips">
+              <li>IAM</li><li>EC2</li><li>S3</li><li>VPC</li><li>EFS</li><li>ALB</li><li>Auto Scaling</li>
+            </ul>
+          </div>
+          <div class="skill-group reveal">
+            <h3>Systems</h3>
+            <ul class="chips">
+              <li>Linux</li><li>DevOps fundamentals</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="section alt" id="projects">
+      <div class="container">
+        <h2 class="reveal">Projects</h2>
+        <!-- To add a GitHub or live link, add: <a class="card-link" href="YOUR-URL" target="_blank" rel="noopener">View on GitHub</a> inside a project card. -->
+        <div class="projects">
+          <article class="project featured reveal">
+            <div class="project-head">
+              <h3>Brain Tumor Detection using AI and Django</h3>
+              <ul class="chips small"><li>AI</li><li>Django</li><li>Python</li></ul>
+            </div>
+            <p>A web application that applies an AI model to detect brain tumors from medical scans, delivered through a Django interface so results are available from the browser.</p>
+          </article>
+
+          <article class="project reveal">
+            <div class="project-head">
+              <h3>Digital Library Management System</h3>
+              <ul class="chips small"><li>Management system</li></ul>
+            </div>
+            <p>A system that moves a library's day-to-day work, such as keeping track of books and members, from paper records to a digital workflow.</p>
+          </article>
+
+          <article class="project reveal">
+            <div class="project-head">
+              <h3>Food Ordering Website</h3>
+              <ul class="chips small"><li>Web application</li></ul>
+            </div>
+            <p>A website where customers can browse a food menu and place orders online, designed to be simple to use on any screen size.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- AWS -->
+    <section class="section" id="aws">
+      <div class="container">
+        <h2 class="reveal">AWS experience</h2>
+        <p class="lead reveal">The AWS services I work with, and how they fit together in a typical highly available web setup.</p>
+
+        <div class="arch reveal" role="img" aria-label="Architecture: users reach an Application Load Balancer, which sends traffic to EC2 instances in an Auto Scaling group, backed by S3 and EFS inside a VPC.">
+          <div class="arch-node edge"><strong>Users</strong><span>Browser</span></div>
+          <div class="arch-arrow" aria-hidden="true"></div>
+          <div class="arch-vpc">
+            <span class="arch-vpc-label">VPC</span>
+            <div class="arch-row">
+              <div class="arch-node"><strong>ALB</strong><span>Load balancer</span></div>
+              <div class="arch-arrow" aria-hidden="true"></div>
+              <div class="arch-node group"><strong>EC2</strong><span>Auto Scaling group</span></div>
+              <div class="arch-arrow" aria-hidden="true"></div>
+              <div class="arch-stack">
+                <div class="arch-node small"><strong>EFS</strong><span>Shared files</span></div>
+                <div class="arch-node small"><strong>S3</strong><span>Object storage</span></div>
+              </div>
+            </div>
+            <span class="arch-iam">Access controlled with IAM</span>
+          </div>
+        </div>
+
+        <div class="aws-grid">
+          <div class="aws-card reveal"><h3>IAM</h3><p>Users, roles and policies that control who can access what.</p></div>
+          <div class="aws-card reveal"><h3>EC2</h3><p>Virtual Linux servers for running applications, such as this site on Apache.</p></div>
+          <div class="aws-card reveal"><h3>S3</h3><p>Object storage for files, backups and static assets.</p></div>
+          <div class="aws-card reveal"><h3>VPC</h3><p>A private network with subnets, route tables and security groups.</p></div>
+          <div class="aws-card reveal"><h3>EFS</h3><p>Shared file storage that several instances can mount at once.</p></div>
+          <div class="aws-card reveal"><h3>ALB</h3><p>Spreads incoming web traffic across healthy instances.</p></div>
+          <div class="aws-card reveal"><h3>Auto Scaling</h3><p>Adds or removes instances automatically as demand changes.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESUME -->
+    <section class="section alt" id="resume">
+      <div class="container">
+        <div class="resume-box reveal">
+          <div>
+            <h2>Resume</h2>
+            <p class="lead">A one-page summary of my education, skills and projects.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="data:application/pdf;base64,JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUgo+PgplbmRvYmoKMiAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjEgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iagozIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhLUJvbGQgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YyIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNCAwIG9iago8PAovQ29udGVudHMgOCAwIFIgL01lZGlhQm94IFsgMCAwIDU5NS4yNzU2IDg0MS44ODk4IF0gL1BhcmVudCA3IDAgUiAvUmVzb3VyY2VzIDw8Ci9Gb250IDEgMCBSIC9Qcm9jU2V0IFsgL1BERiAvVGV4dCAvSW1hZ2VCIC9JbWFnZUMgL0ltYWdlSSBdCj4+IC9Sb3RhdGUgMCAvVHJhbnMgPDwKCj4+IAogIC9UeXBlIC9QYWdlCj4+CmVuZG9iago1IDAgb2JqCjw8Ci9QYWdlTW9kZSAvVXNlTm9uZSAvUGFnZXMgNyAwIFIgL1R5cGUgL0NhdGFsb2cKPj4KZW5kb2JqCjYgMCBvYmoKPDwKL0F1dGhvciAoVmlzaGFsKSAvQ3JlYXRpb25EYXRlIChEOjIwMjYxMjIwMDc1MDQ3KzAwJzAwJykgL0NyZWF0b3IgKFwodW5zcGVjaWZpZWRcKSkgL0tleXdvcmRzICgpIC9Nb2REYXRlIChEOjIwMjYxMjIwMDc1MDQ3KzAwJzAwJykgL1Byb2R1Y2VyIChSZXBvcnRMYWIgUERGIExpYnJhcnkgLSBcKG9wZW5zb3VyY2VcKSkgCiAgL1N1YmplY3QgKFwodW5zcGVjaWZpZWRcKSkgL1RpdGxlIChWaXNoYWwgLSBSZXN1bWUpIC9UcmFwcGVkIC9GYWxzZQo+PgplbmRvYmoKNyAwIG9iago8PAovQ291bnQgMSAvS2lkcyBbIDQgMCBSIF0gL1R5cGUgL1BhZ2VzCj4+CmVuZG9iago4IDAgb2JqCjw8Ci9GaWx0ZXIgWyAvQVNDSUk4NURlY29kZSAvRmxhdGVEZWNvZGUgXSAvTGVuZ3RoIDE1NDkKPj4Kc3RyZWFtCkdhdTBDOTJqazEmQUk9L29QTU0qZU9vQ1o6RSdALzB1X1dyUypcQFFNZGUybl83JFlUU0lBTmlqMHJTJzBTRF1BT0FsaV9RSVcxQl0+JXJDbl1mZVZVXTxAbV9rM2g4KGwuVnFRcSc3VVQ+U2RccEtydWBHUFdKVmdeUTVyIUA+SkdIaFxUOy04YE0+I19eMj1AaEI6N0YxX1E7bGYiOHU6KC8xR1RFbCNpMEhzYjoiU0JIQWVRaC8/MFlXLy9tbWMubUhwOHErbz1IYXFGJG8/dEVOKCRLKihdLkVlO2xQIV0jOydVZDRmMThkNThWJ0hTY19YLVM8YjllLlI1SGBEJktzViQhQC87RS1CKjBgazRMRTFXPz5jV3RYJkdJZnJOSlZQOS0rKnRuQGFCRWQsNF8oTj5pRzNBQ20wZUVrOj1odUQ7MFEwZzcsSS5JSls3LFYiQDAidHMtTlpiPUxMdCllKnVnLytnUlVgV24+c0YobysxSmpXOlhWcVNDP1UjJydRcSNrNlJTbkc8S3VbZTtBXVJWJytjN0JmUylIYmc7cUU2bVxnI3BcYFQ3UGFnb2EkQVdEVE9BISdJLVIhYSZJIUNrLEZoN1ZybEpUVW9tQUQ4cjcsYjBdQGBrRFVoUissIzo3bVtONTlhTUVBa0dKZmkySChOZUU3XGRMcTo7STA5TThmaSUrWD5jdEFZJUxdQ1hJbzBiPCUtNWBnZTxxaiQkIUknMFVWZGtAX28ial4+aGpYZltSKC5UPCVFJSw8JGI2QldlO1ghOW8+aUJbQVtpcixeI2xZQGZiRi1GPWBiYyhEVFc1MSk1S29DUVZbJDpAQDJAPGs2L0lOUy87JVkkWGM2YlMiJ2RCM1wpNDZFUDMuPW1LblBUWi1bWlB0Uk9HS2ZSWGNYM2hOaDtZbGpLSixwRi5BK1hbLlNZU3QobDpkSlRMck5wISFVc1Vib0RSJilTNTdub2VyVUJLcGRSLVwlaTFGM1FKZGNmKl5JL2AsYSgvVzhWPEpLOl9hQHNTVkZzaU9fPDY+J2pNWSo/UU8lVlFoYWBwW1Q5T19hdW10QXJtaEt0aSxTIzk7ITZUQTBgIywuJUhHJjQxbVo3cjcuOTI1PyJcRmhdYVExREYlUGtQNWs2Km9mTldtZWBxdEE4YEk3OjFsQXE8cU9ARFAqRy1OITpHdVBZJTtca3UrLl08LzpTPXFCRjBBSD01T1cya1xyVlssTCMlJj8wKTAsc09Yb21RN2QtLVxCT2poUVgzKi48Q0cqPDpiaSMzOFJFLjJuU0o2TnFuYXMwPUJGJj43V21FN3FuUyNWZG5wJnFwTWRfN2luW1BkNklUIWohWm45aEYnOW1gUXE9Iy1iIVciWWF1WiQoUjloc2txYlU9W2xnbUNianBBMS1FN18iTWIhQ0dhSWlZR2hzMShuQjhrSXRdMVNtOWh1T0RidUc0PkInKCE6LWBuNlU3UjpzMCFwU1ZCTk0tM2sqRGtdYyFmJD07XUIzcmJMWyloZytvOlZaPnNua0RWPltYVTNgdEIxUmw5ZidDJmRYT18ldHFTO0tgJjVcc1tOXCddOSdLOFZJLHBEQyRtQ21KS1YrU0EqI29hUTlcVjNqaTwqYWZZKCNHJE0qNFRPMUFQRWgmMjxDOjMlMHUrQl8+NlRNV0AldS9ZQVhKMCYtOmU6X1s3OTQ5XTZIO0MwNmU+JV8qMSMwV2AwPTRGYytaZCU3KENIRmtMM0lFRiQ6W1lIQSZIQzV1czIqITlxVSh1SiYsMW9NWlxHXFpsaF5jL0IyKEhETzRQWXAwRCUrbFBDSmhLbS1jVDdFNSV1U1dEYkdaPCdEaGpAPmVgMVg3a1FkRE9ObkMqJ1gmbXMnWXReLFpENioiO1YvayVpWi1WSUEqUy0yPihhPzpLRWNHKVI5TnFPVlkvV1JeYj1EaFZdcCxwbVhVcCpPJCldIlFYNi44NS9pLlpwKmszXy1hOkU1Z0RIT2ZQQUlcJUUvTlVKNSFWYVlUVm9VRT82bkNgWGA7SzJhMGlqdEE1PzY5RWxpfj5lbmRzdHJlYW0KZW5kb2JqCnhyZWYKMCA5CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDA2MSAwMDAwMCBuIAowMDAwMDAwMTAyIDAwMDAwIG4gCjAwMDAwMDAyMDkgMDAwMDAgbiAKMDAwMDAwMDMyMSAwMDAwMCBuIAowMDAwMDAwNTI0IDAwMDAwIG4gCjAwMDAwMDA1OTIgMDAwMDAgbiAKMDAwMDAwMDg2NyAwMDAwMCBuIAowMDAwMDAwOTI2IDAwMDAwIG4gCnRyYWlsZXIKPDwKL0lEIApbPDU1YThkYzYzYTFhZWVhOWE0NTNmNGZkODVkNzA4ZGViPjw1NWE4ZGM2M2ExYWVlYTlhNDUzZjRmZDg1ZDcwOGRlYj5dCiUgUmVwb3J0TGFiIGdlbmVyYXRlZCBQREYgZG9jdW1lbnQgLS0gZGlnZXN0IChvcGVuc291cmNlKQoKL0luZm8gNiAwIFIKL1Jvb3QgNSAwIFIKL1NpemUgOQo+PgpzdGFydHhyZWYKMjU2NgolJUVPRgo=" download="Vishal_Resume.pdf">Download PDF</a>
+            </div>
+          </div>
+          <div class="resume-doc" aria-hidden="true">
+            <i style="width:46%"></i><i style="width:30%"></i><b></b>
+            <i style="width:90%"></i><i style="width:80%"></i><i style="width:85%"></i><b></b>
+            <i style="width:60%"></i><i style="width:75%"></i><i style="width:70%"></i>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section" id="contact">
+      <div class="container">
+        <h2 class="reveal">Contact</h2>
+        <p class="lead reveal">Hiring, or have a project in mind? Send me a message.</p>
+
+        <div class="contact-grid">
+          <div class="contact-list reveal">
+            <div class="contact-item">
+              <div>
+                <span class="muted">Email</span>
+                <a href="mailto:vishalof7@gmail.com">vishalof7@gmail.com</a>
+              </div>
+              <button class="copy" type="button" data-copy="vishalof7@gmail.com">Copy</button>
+            </div>
+            <div class="contact-item">
+              <div>
+                <span class="muted">Phone</span>
+                <a href="tel:+919632416056">+91 96324 16056</a>
+              </div>
+              <button class="copy" type="button" data-copy="+919632416056">Copy</button>
+            </div>
+            <div class="contact-item">
+              <div>
+                <span class="muted">Location</span>
+                <span>Bengaluru, India</span>
+              </div>
+            </div>
+          </div>
+
+          <form class="contact-form reveal" id="contactForm" novalidate>
+            <label>Your name
+              <input type="text" id="cName" name="name" autocomplete="name" required>
+            </label>
+            <label>Your email
+              <input type="email" id="cEmail" name="email" autocomplete="email" required>
+            </label>
+            <label>Message
+              <textarea id="cMessage" name="message" rows="5" required></textarea>
+            </label>
+            <button class="btn btn-primary" type="submit">Send message</button>
+            <p class="form-note" id="formNote" role="status">This opens your email app with the message ready to send.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <p>&copy; <span id="year"></span> Vishal. All rights reserved.</p>
+      <a href="#top">Back to top</a>
+    </div>
+  </footer>
+
+  <script>
+(function () {
+  'use strict';
+
+  var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Footer year ---------- */
+  var yearEl = document.getElementById('year');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  /* ---------- Header shadow on scroll ---------- */
+  var header = document.querySelector('.site-header');
+  function onScroll() {
+    header.classList.toggle('scrolled', window.scrollY > 10);
+  }
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  /* ---------- Mobile menu ---------- */
+  var toggle = document.getElementById('navToggle');
+  var menu = document.getElementById('navMenu');
+
+  function setMenu(open) {
+    menu.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  }
+  toggle.addEventListener('click', function () {
+    setMenu(toggle.getAttribute('aria-expanded') !== 'true');
+  });
+  menu.addEventListener('click', function (e) {
+    if (e.target.tagName === 'A') setMenu(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') setMenu(false);
+  });
+
+  /* ---------- Active link while scrolling ---------- */
+  var links = Array.prototype.slice.call(menu.querySelectorAll('a[href^="#"]'));
+  var sections = links
+    .map(function (a) { return document.querySelector(a.getAttribute('href')); })
+    .filter(Boolean);
+
+  if ('IntersectionObserver' in window) {
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        links.forEach(function (a) {
+          a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id);
+        });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    sections.forEach(function (s) { spy.observe(s); });
+  }
+
+  /* ---------- Reveal on scroll ---------- */
+  var revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && !prefersReduced) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(function (el) { io.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  /* ---------- Rotating hero text ---------- */
+  var roleWord = document.getElementById('roleWord');
+  var roles = ['Python and Java', 'C and C++', 'AWS and Linux', 'DevOps fundamentals'];
+  var roleIndex = 0;
+  if (roleWord && !prefersReduced) {
+    setInterval(function () {
+      roleWord.classList.add('out');
+      setTimeout(function () {
+        roleIndex = (roleIndex + 1) % roles.length;
+        roleWord.textContent = roles[roleIndex];
+        roleWord.classList.remove('out');
+      }, 350);
+    }, 2800);
+  }
+
+  /* ---------- Profile photo ----------
+     Default: images/profile.jpg (replace this file to change the photo for everyone).
+     Quick preview: the camera button lets a visitor-side change be saved in this
+     browser only (localStorage). The reset button returns to the default. */
+  var PHOTO_KEY = 'vishal-portfolio-photo';
+  var FALLBACK = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0ODAgNjAwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMxNDIzM2YiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMGExMjIyIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNDgwIiBoZWlnaHQ9IjYwMCIgZmlsbD0idXJsKCNnKSIvPgogIDxjaXJjbGUgY3g9IjI0MCIgY3k9IjIzMCIgcj0iODIiIGZpbGw9IiMzYjgyZjYiIG9wYWNpdHk9Ii45Ii8+CiAgPHBhdGggZD0iTTcwIDYwMGMwLTk1IDc2LTE2NSAxNzAtMTY1czE3MCA3MCAxNzAgMTY1eiIgZmlsbD0iIzNiODJmNiIgb3BhY2l0eT0iLjkiLz4KICA8dGV4dCB4PSIyNDAiIHk9IjU2MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIwIiBmaWxsPSIjOGQ5ZGJjIj5BZGQgaW1hZ2VzL3Byb2ZpbGUuanBnPC90ZXh0Pgo8L3N2Zz4K';
+  var photo = document.getElementById('profilePhoto');
+  var photoInput = document.getElementById('photoInput');
+  var photoReset = document.getElementById('photoReset');
+
+  function savedPhoto() {
+    try { return localStorage.getItem(PHOTO_KEY); } catch (err) { return null; }
+  }
+  function storePhoto(dataUrl) {
+    try {
+      if (dataUrl) localStorage.setItem(PHOTO_KEY, dataUrl);
+      else localStorage.removeItem(PHOTO_KEY);
+    } catch (err) { /* storage full or blocked: the photo still shows for this visit */ }
+  }
+
+  photo.addEventListener('error', function onErr() {
+    if (photo.getAttribute('src') !== FALLBACK) photo.src = FALLBACK;
+  });
+
+  var stored = savedPhoto();
+  if (stored) photo.src = stored;
+
+  photoInput.addEventListener('change', function () {
+    var file = photoInput.files && photoInput.files[0];
+    if (!file || file.type.indexOf('image/') !== 0) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      var img = new Image();
+      img.onload = function () {
+        // Shrink large photos so they fit in browser storage.
+        var max = 900;
+        var scale = Math.min(1, max / Math.max(img.width, img.height));
+        var canvas = document.createElement('canvas');
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+        var dataUrl = canvas.toDataURL('image/jpeg', 0.88);
+        photo.src = dataUrl;
+        storePhoto(dataUrl);
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+    photoInput.value = '';
+  });
+
+  photoReset.addEventListener('click', function () {
+    storePhoto(null);
+    photo.src = 'images/profile.jpg';
+  });
+
+  /* ---------- Copy buttons ---------- */
+  document.querySelectorAll('.copy').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var text = btn.getAttribute('data-copy');
+      var done = function () {
+        var old = btn.textContent;
+        btn.textContent = 'Copied';
+        setTimeout(function () { btn.textContent = old; }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, done);
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (err) { /* ignore */ }
+        document.body.removeChild(ta);
+        done();
+      }
+    });
+  });
+
+  /* ---------- Contact form (no server: opens the email app) ---------- */
+  var form = document.getElementById('contactForm');
+  var note = document.getElementById('formNote');
+  var defaultNote = note.textContent;
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var fields = [form.name, form.email, form.message];
+    var valid = true;
+    fields.forEach(function (f) {
+      var ok = f.value.trim() !== '' && (f.type !== 'email' || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.value.trim()));
+      f.classList.toggle('invalid', !ok);
+      if (!ok) valid = false;
+    });
+    if (!valid) {
+      note.textContent = 'Please fill in your name, a valid email and a message.';
+      note.classList.add('error');
+      return;
+    }
+    note.classList.remove('error');
+    var subject = 'Portfolio enquiry from ' + form.name.value.trim();
+    var body = form.message.value.trim() + '\n\n' + form.name.value.trim() + '\n' + form.email.value.trim();
+    window.location.href = 'mailto:vishalof7@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    note.textContent = 'Your email app should open now. If it does not, write to vishalof7@gmail.com.';
+  });
+  form.addEventListener('input', function (e) {
+    e.target.classList.remove('invalid');
+    if (note.classList.contains('error')) {
+      note.classList.remove('error');
+      note.textContent = defaultNote;
+    }
+  });
+})();
+
+</script>
+</body>
+</html>
